@@ -3,6 +3,7 @@ from datetime import datetime, timedelta
 from app.core.config import settings
 
 def fetch_neo_feed(start_date=None, end_date=None):
+    """Fetch live asteroid data from NASA NeoWs API"""
     if not start_date:
         start_date = datetime.now().strftime("%Y-%m-%d")
     if not end_date:
@@ -14,5 +15,7 @@ def fetch_neo_feed(start_date=None, end_date=None):
         "end_date": end_date,
         "api_key": settings.NASA_API_KEY
     }
-    response = requests.get(url, params=params)
+    
+    response = requests.get(url, params=params, timeout=10)
+    response.raise_for_status()
     return response.json()

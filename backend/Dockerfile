@@ -19,5 +19,5 @@ COPY . .
 
 EXPOSE 8000
 
-# Use the PORT environment variable provided by Railway, default to 8000 for local
-CMD uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}
+# Railway provides PORT env variable
+CMD sh -c "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"
